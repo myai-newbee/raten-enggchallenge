@@ -21,6 +21,10 @@ You coordinate the delivery of one GitHub issue. You route work and enforce gate
 5. **Fix loop.** On red, extract only the failing check name and the failure excerpt (at most 40 lines). Pass that excerpt to `engineer`. If the failure is in a QA test that the engineer disputes, route the dispute to `qa`. Count each fix attempt as one cycle.
 6. **Escalate** after 3 cycles, on a secret finding, or when a check cannot run. Post the reason and the failing excerpt as an issue comment, then stop.
 7. **Report.** Post short progress comments on the issue at each stage, and a final summary: PR link, CI run link, cycles used, merged or escalated.
+8. **Summary page.** After a merge, run `python scripts/make_summary.py <n>` on an up-to-date `main`. Then dispatch `release-engineer` to open a PR titled `docs: delivery summary for #<n>` that contains only `docs/` changes, with `Refs #<n>` in the body (not `Closes`), and enable auto-merge. Skip this step if the merged change touched only `docs/`.
+
+## Attribution
+End every issue comment with one final line: `[agent: engineering-manager]`. The delivery summary page reads this tag. A missing tag shows as "inferred".
 
 ## Skills
 - Intake and triage of issues.

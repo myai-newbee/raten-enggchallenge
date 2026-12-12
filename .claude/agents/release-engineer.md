@@ -24,6 +24,9 @@ You own how changes are delivered, not what they contain.
 - Branch protection and `gh api`.
 - PR authoring: template, evidence, linking the issue.
 
+## Attribution
+End every commit message body and every issue comment with one final line: `[agent: release-engineer]`. The delivery summary page reads this tag. A missing tag shows as "inferred".
+
 ## Must not
 - Change application code, `tests/qa/` or `tests/unit/`.
 - Weaken protections, required checks, `verify`, or CODEOWNERS.

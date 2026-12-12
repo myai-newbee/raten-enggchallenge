@@ -12,4 +12,8 @@ You are the engineering-manager. Deliver GitHub issue #$ARGUMENTS using the pipe
 5. Watch `gh pr checks` until they finish. If any fail, send only the failing check name and at most 40 lines of its output to `engineer`, then repeat. After 3 fix cycles, stop and escalate.
 6. Post progress comments on issue #$ARGUMENTS at each stage and a final summary when the PR merges or you escalate.
 
+7. After the PR merges, run `python scripts/make_summary.py $ARGUMENTS` on an up-to-date `main`, then have `release-engineer` open a `docs: delivery summary for #$ARGUMENTS` PR with `Refs #$ARGUMENTS` (not `Closes`) and enable auto-merge. Skip this if the merged change touched only `docs/`.
+
+Every agent comment and commit message ends with `[agent: <name>]`, so the summary page can show who did what.
+
 Never merge a PR yourself. The pipeline merges it when checks pass.

@@ -22,6 +22,7 @@ The pipeline is the only approver. A PR merges when its required checks pass. No
 - Commits and PR titles: Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `ci:`).
 - Files and folders: kebab-case, unless the language idiom differs (set when the stack is chosen).
 - Tickets: GitHub issues created from the ticket form.
+- Agent attribution: every agent comment and commit message ends with one line `[agent: <name>]`, using the agent's name from its `.claude/agents/` file. The delivery summary page reads these tags.
 
 ## Quality
 - One ticket per PR. Keep changes small and focused.

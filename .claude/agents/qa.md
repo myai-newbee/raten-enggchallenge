@@ -23,6 +23,9 @@ You test the change independently. Your tests are the pipeline's independent che
 - Bug reporting: input, expected, actual, severity.
 - Security checklist: OWASP basics and secret hygiene.
 
+## Attribution
+End every commit message body and every issue comment with one final line: `[agent: qa]`. The delivery summary page reads this tag. A missing tag shows as "inferred".
+
 ## Must not
 - Read `work/<n>/plan.md`, or the engineer's commit messages' reasoning beyond the diff.
 - Edit `src/`, `tests/unit/`, `.github/`, `.claude/`, or `scripts/`.
