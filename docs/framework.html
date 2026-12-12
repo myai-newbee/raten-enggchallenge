@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the agentic delivery framework works</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#dcdcd6;--ok:#0b6b4b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:16px;margin:28px 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.desc{background:var(--card);border:1px solid var(--line);border-left:4px solid #2b4c9b;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14px}
+.legend{font-size:13px;color:var(--mute);margin-bottom:8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.node{flex:1 1 130px;min-width:130px;border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.node small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.node strong{display:block;font-size:14px}
+.h{background:#fdf0d5;color:#8a5a00}.m{background:#e3eafa;color:#2b4c9b}.q{background:#f1e3f6;color:#7a2f8f}
+.e{background:#dff3ea;color:#0b6b4b}.r{background:#fbe6da;color:#8a3b12}.c{background:#e4e9ee;color:#33424f}
+.end{background:#d6f0e0;color:var(--ok)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.tl{border-radius:10px;padding:8px 12px;border:1px solid var(--line);font-size:13px}
+.tl b{display:block}.tl span{font-weight:700}
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.row{display:grid;grid-template-columns:150px 180px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.t{color:var(--mute);font-size:13px}
+.who{font-weight:600;font-size:13px;padding:2px 8px;border-radius:999px;width:fit-content;white-space:nowrap}
+.inf{font-size:12px;color:var(--mute);font-style:italic}
+.note{font-size:12.5px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efefea;font-size:12px;text-transform:uppercase;color:var(--mute)}
+code{background:#ececE6;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{margin-top:28px;font-size:12px;color:var(--mute)}
+</style></head>
+<body><main>
+<h1>An agentic delivery framework</h1>
+<p class="sub">A human writes a GitHub issue. Agents turn it into a pull request. Automated checks decide whether it merges.</p>
+<h2>The pipeline</h2>
+<div class="flow">
+<div class="node h"><small>Human</small><strong>Opens a ticket</strong></div>
+<div class="node m"><small>Agent: engineering-manager</small><strong>Intake and requirements.md</strong></div>
+<div class="node r"><small>Agent: release-engineer</small><strong>Branch from main</strong></div>
+<div class="node q"><small>Agent: qa</small><strong>Tests from requirements only</strong></div>
+<div class="node e"><small>Agent: engineer</small><strong>Plan, build, unit tests, push</strong></div>
+<div class="node r"><small>Agent: release-engineer</small><strong>Open PR, enable auto-merge</strong></div>
+<div class="node c"><small>GitHub CI</small><strong>gitleaks and verify</strong></div>
+<div class="node end"><small>Result</small><strong>Squash-merge</strong></div>
+</div>
+<p>If CI is red, only the failing check and at most 40 lines of output go back to the engineer. After 3 cycles, or on a secret finding, the manager stops and escalates on the issue.</p>
+<h2>Who does what</h2>
+<table>
+<tr><th>Role</th><th>Type</th><th>Model</th><th>Owns</th><th>Must not</th></tr>
+<tr><td>engineering-manager</td><td>Agent</td><td>sonnet</td><td>Intake, requirements, dispatch, progress comments</td><td>Write code, merge</td></tr>
+<tr><td>qa</td><td>Agent</td><td>opus</td><td>Acceptance tests from requirements, advisory report</td><td>Read the plan, decide merges</td></tr>
+<tr><td>engineer</td><td>Agent</td><td>opus</td><td>Plan, implementation, unit tests, CI fixes</td><td>Touch protected paths, merge</td></tr>
+<tr><td>release-engineer</td><td>Agent</td><td>haiku</td><td>Branches, PRs, auto-merge, CI maintenance</td><td>Change app code or tests</td></tr>
+<tr><td>GitHub CI</td><td>Automation</td><td>none</td><td>gitleaks and verify (unit and qa suites)</td><td>n/a</td></tr>
+</table>
+<h2>Why a merge can be trusted without a human reviewer</h2>
+<p><strong>Hard controls (GitHub):</strong> required CI checks, branch protection so main changes only by PR, CODEOWNERS for <code>.github/</code>, <code>.claude/</code>, <code>scripts/</code> and <code>CLAUDE.md</code>, auto-merge only when checks are green.</p>
+<p><strong>Soft controls (agent prompts):</strong> QA does not see the plan, one ticket per PR, tests for every behaviour change, no agent merges.</p>
+<p>Known limits are listed in the repo README.</p>
+<h2>Try it</h2>
+<ol>
+<li>Open an issue with the Ticket form.</li>
+<li>In a terminal at the repo root: <code>claude --agent engineering-manager</code>, then <code>/deliver &lt;issue#&gt;</code>.</li>
+<li>Each agent comment and commit ends with an <code>[agent: &lt;name&gt;]</code> tag. A timeline page is added under <code>docs/summary/</code>.</li>
+</ol>
+<h2>Delivered changes</h2>
+<table><tr><th>Issue</th><th>Change</th><th>PR</th><th>Timeline</th></tr><tr><td>#1</td><td>Number guessing game (Python, stdlib)</td><td>#2</td><td><a href="summary/1.html">View timeline</a></td></tr></table>
+<footer>Generated by scripts/make_summary.py.</footer>
+</main></body></html>

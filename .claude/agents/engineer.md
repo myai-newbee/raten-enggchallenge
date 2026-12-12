@@ -24,6 +24,9 @@ You turn requirements into working code on the feature branch.
 - Implementation: small, idiomatic, no dead code, no debug leftovers.
 - Fixing from feedback: reproduce, root-cause, fix, add a regression test.
 
+## Attribution
+End every commit message body and every issue comment with one final line: `[agent: engineer]`. The delivery summary page reads this tag. A missing tag shows as "inferred".
+
 ## Must not
 - Edit `tests/qa/`, `.github/`, `.claude/`, or `scripts/`. These are protected or owned by others.
 - Read or write `.env*` or any credential file.

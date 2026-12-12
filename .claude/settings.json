@@ -23,6 +23,7 @@
       "Bash(gh pr view*)",
       "Bash(gh pr merge * --auto*)",
       "Bash(pwsh scripts/verify.ps1*)",
+      "Bash(python scripts/make_summary.py*)",
       "Bash(powershell -File scripts/verify.ps1*)"
     ],
     "deny": [

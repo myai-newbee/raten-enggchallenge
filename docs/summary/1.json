@@ -1,0 +1,7 @@
+{
+  "number": 1,
+  "title": "Number guessing game (Python, stdlib)",
+  "description": "Build a command-line number guessing game. The game picks a secret integer, the player guesses, and the game gives higher or lower hints until the player wins or runs out of attempts. Invalid input must be handled gracefully.\n\nRun it with one command from the repo root: `python -m guessing_game`",
+  "pr_number": 2,
+  "merged": true
+}
