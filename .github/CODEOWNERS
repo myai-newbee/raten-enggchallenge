@@ -1,0 +1,6 @@
+# Pipeline controls. Changes here need approval from the code owner,
+# so agents cannot weaken the checks that gate merges.
+/.github/     @rcworks
+/.claude/     @rcworks
+/scripts/     @rcworks
+/CLAUDE.md    @rcworks
