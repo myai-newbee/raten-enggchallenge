@@ -22,3 +22,6 @@ node_modules/
 dist/
 build/
 coverage/
+
+# Python bytecode
+__pycache__/

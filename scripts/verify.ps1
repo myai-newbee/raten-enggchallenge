@@ -24,9 +24,25 @@ $root = Split-Path -Parent $PSScriptRoot
 $testDir = Join-Path $root (Join-Path 'tests' $Suite)
 
 function Invoke-Suite {
-    # Replace this body with the real test command when the application arrives,
-    # for example: npm test -- --project $Suite
-    throw "Test runner for suite '$Suite' is not configured in scripts/verify.ps1."
+    # Runs the Python unittest suite for $Suite from the repo root and returns its exit code.
+    # python3 is preferred; plain python is the fallback for Windows installs.
+    $python = Get-Command python3 -ErrorAction SilentlyContinue
+    if (-not $python) {
+        $python = Get-Command python -ErrorAction SilentlyContinue
+    }
+    if (-not $python) {
+        throw "Neither python3 nor python was found on PATH."
+    }
+
+    Push-Location $root
+    try {
+        & $python.Source -m unittest discover -s "tests/$Suite" -v | Out-Host
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        Pop-Location
+    }
+    return $exitCode
 }
 
 $testFiles = @()
