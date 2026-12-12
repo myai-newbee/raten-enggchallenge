@@ -30,6 +30,29 @@ issue -> engineering-manager (intake, requirements.md)
 2. From this repo, start the manager: `claude --agent engineering-manager`, then `/deliver <issue#>`.
 3. Watch the issue comments and the PR checks.
 
+## Number guessing game
+
+A command-line game (Python 3.9 or later, standard library only). From the repo root:
+
+```
+python -m guessing_game
+```
+
+Rules:
+- The game picks a secret whole number from 1 to 100.
+- You have 7 guesses. After each guess the game tells you to go higher or lower.
+- Invalid input (empty, not a whole number, or outside 1 to 100) shows a message and does not use a guess.
+- Quit at any time with Ctrl-D (Linux, macOS) or Ctrl-Z then Enter (Windows).
+
+Run the tests:
+
+```
+powershell -File scripts/verify.ps1 -Suite unit
+powershell -File scripts/verify.ps1 -Suite qa
+```
+
+Or directly with `python -m unittest discover -s tests/unit -v` (or `tests/qa`).
+
 ## Approval policy
 
 The pipeline is the only approver. A PR merges when its required checks pass. No agent merges, and the QA report is advisory. Changes to `.github/`, `.claude/`, `scripts/` and `CLAUDE.md` need approval from the code owner.
