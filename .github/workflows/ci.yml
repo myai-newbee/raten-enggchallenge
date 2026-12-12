@@ -23,8 +23,13 @@ jobs:
   verify:
     name: verify
     runs-on: ubuntu-latest
+    env:
+      REQUIRE_TESTS: "1"
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Unit tests
         shell: pwsh
         run: ./scripts/verify.ps1 -Suite unit
