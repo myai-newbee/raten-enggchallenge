@@ -44,6 +44,12 @@ Rules:
 - Invalid input (empty, not a whole number, or outside 1 to 100) shows a message and does not use a guess.
 - Quit at any time with Ctrl-D (Linux, macOS) or Ctrl-Z then Enter (Windows).
 
+Golden numbers:
+- Each day, 50 of the numbers 1 to 100 are golden. The set depends only on the date, so it is the same all day and changes from one day to the next.
+- When a valid guess is golden, the game adds "By the way, you have chosen one of the golden numbers! It's your luck day" after the normal feedback, including on the winning guess.
+- Invalid input never shows this message.
+- In code, `game.golden_numbers(date)` returns the set for a `datetime.date`, and `game.play(..., date=...)` plays with that day's set (default: today).
+
 Run the tests:
 
 ```

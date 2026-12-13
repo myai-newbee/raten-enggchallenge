@@ -1,5 +1,6 @@
 """Unit tests for guessing_game.game and the module entry point."""
 
+import datetime
 import os
 import random
 import sys
@@ -27,7 +28,13 @@ def scripted(lines):
     return input_fn, outputs, queue
 
 
+# A date on which the guesses 1, 2, 5 and 9 used by PlayTests are not golden,
+# so output line positions do not depend on the day the tests run.
+PLAIN_DAY = datetime.date(2026, 1, 7)
+
+
 def run(secret, lines, **kwargs):
+    kwargs.setdefault("date", PLAIN_DAY)
     input_fn, outputs, queue = scripted(lines)
     result = game.play(secret, input_fn=input_fn, output_fn=outputs.append, **kwargs)
     return result, outputs, queue
@@ -118,6 +125,75 @@ class PlayTests(unittest.TestCase):
         result, _, queue = run(5, ["1", "5"], max_attempts=1)
         self.assertFalse(result)
         self.assertEqual(queue, ["5"])
+
+
+class GoldenNumbersTests(unittest.TestCase):
+    def test_fifty_distinct_numbers_in_range(self):
+        golden = game.golden_numbers(datetime.date(2026, 12, 13))
+        self.assertEqual(len(golden), 50)
+        self.assertTrue(golden <= set(range(1, 101)))
+
+    def test_same_date_same_set(self):
+        self.assertEqual(game.golden_numbers(datetime.date(2026, 12, 13)),
+                         game.golden_numbers(datetime.date(2026, 12, 13)))
+
+    def test_seed_is_yyyymmdd(self):
+        expected = frozenset(random.Random(20261213).sample(range(1, 101), 50))
+        self.assertEqual(game.golden_numbers(datetime.date(2026, 12, 13)), expected)
+
+    def test_not_affected_by_global_random_state(self):
+        day = datetime.date(2026, 12, 13)
+        first = game.golden_numbers(day)
+        random.seed(1)
+        random.random()
+        self.assertEqual(game.golden_numbers(day), first)
+
+    def test_plain_day_fixture_has_no_golden_test_guesses(self):
+        self.assertFalse(game.golden_numbers(PLAIN_DAY) & {1, 2, 5, 9})
+
+
+class PlayGoldenTests(unittest.TestCase):
+    def setUp(self):
+        golden = game.golden_numbers(PLAIN_DAY)
+        self.golden = sorted(golden)
+        self.plain = sorted(set(range(1, 101)) - golden)
+
+    def test_golden_guess_prints_message_after_feedback(self):
+        guess = self.golden[0]
+        _, outputs, _ = run(100 if guess != 100 else 1, [str(guess)])
+        self.assertIn("Go ", outputs[1])
+        self.assertEqual(outputs[2], game.GOLDEN_MESSAGE)
+
+    def test_golden_winning_guess_prints_message_after_win(self):
+        guess = self.golden[0]
+        result, outputs, _ = run(guess, [str(guess)])
+        self.assertTrue(result)
+        self.assertIn("Correct!", outputs[1])
+        self.assertEqual(outputs[2], game.GOLDEN_MESSAGE)
+        self.assertEqual(len(outputs), 3)
+
+    def test_golden_last_guess_prints_message_before_loss(self):
+        guess = self.golden[0]
+        result, outputs, _ = run(self.plain[0], [str(guess)], max_attempts=1)
+        self.assertFalse(result)
+        self.assertEqual(outputs[2], game.GOLDEN_MESSAGE)
+        self.assertIn("Out of guesses", outputs[3])
+
+    def test_plain_guess_prints_no_message(self):
+        _, outputs, _ = run(self.plain[-1], [str(self.plain[0])])
+        self.assertNotIn(game.GOLDEN_MESSAGE, outputs)
+
+    def test_invalid_input_prints_no_message(self):
+        guess = self.golden[0]
+        _, outputs, _ = run(42, ["%d.0" % guess, "0", "101", ""])
+        self.assertNotIn(game.GOLDEN_MESSAGE, outputs)
+
+    def test_default_date_is_today(self):
+        today = datetime.date.today()
+        with mock.patch.object(game, "golden_numbers", wraps=game.golden_numbers) as gn:
+            input_fn, outputs, _ = scripted(["42"])
+            game.play(42, input_fn=input_fn, output_fn=outputs.append)
+        gn.assert_called_once_with(today)
 
 
 class MainTests(unittest.TestCase):
