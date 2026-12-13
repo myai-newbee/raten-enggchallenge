@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery summary: issue #6</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#dcdcd6;--ok:#0b6b4b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:16px;margin:28px 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.desc{background:var(--card);border:1px solid var(--line);border-left:4px solid #2b4c9b;border-radius:10px;padding:12px 16px;margin:0 0 18px;font-size:14px}
+.legend{font-size:13px;color:var(--mute);margin-bottom:8px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.node{flex:1 1 130px;min-width:130px;border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.node small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.node strong{display:block;font-size:14px}
+.h{background:#fdf0d5;color:#8a5a00}.m{background:#e3eafa;color:#2b4c9b}.q{background:#f1e3f6;color:#7a2f8f}
+.e{background:#dff3ea;color:#0b6b4b}.r{background:#fbe6da;color:#8a3b12}.c{background:#e4e9ee;color:#33424f}
+.end{background:#d6f0e0;color:var(--ok)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.tl{border-radius:10px;padding:8px 12px;border:1px solid var(--line);font-size:13px}
+.tl b{display:block}.tl span{font-weight:700}
+.timeline{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.row{display:grid;grid-template-columns:150px 180px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.t{color:var(--mute);font-size:13px}
+.who{font-weight:600;font-size:13px;padding:2px 8px;border-radius:999px;width:fit-content;white-space:nowrap}
+.inf{font-size:12px;color:var(--mute);font-style:italic}
+.note{font-size:12.5px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-top:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efefea;font-size:12px;text-transform:uppercase;color:var(--mute)}
+code{background:#ececE6;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{margin-top:28px;font-size:12px;color:var(--mute)}
+</style></head>
+<body><main>
+<p><a href="../framework.html">How the framework works</a></p>
+<h1>[ticket] Daily golden numbers</h1>
+<p class="sub">Issue #6 &middot; PR #7 &middot; Merged</p>
+<div class="desc"><strong>About the change:</strong> Each day, 50 of the numbers 1-100 are &quot;golden&quot;. If a valid guess is one of them, the game prints an extra message after the normal feedback, to celebrate the lucky guess.</div>
+<h2>How the change moved</h2>
+<div class="legend">Human = person. Agent = Claude Code subagent from <code>.claude/agents/</code>. GitHub CI = automation, no AI.</div>
+<div class="flow"><div class="node h"><small>👤 Human</small><strong>1 step</strong></div><div class="node m"><small>🤖 engineering-manager</small><strong>5 steps</strong></div><div class="node q"><small>🤖 qa</small><strong>1 step</strong></div><div class="node e"><small>🤖 engineer</small><strong>2 steps</strong></div><div class="node c"><small>⚙ GitHub CI</small><strong>1 step</strong></div><div class="node end"><small>End state</small><strong>Merged</strong></div></div>
+<h2>Who did what</h2>
+<div class="tally"><div class="tl h"><b>👤 Human</b><span>1</span> step</div><div class="tl m"><b>🤖 engineering-manager</b><span>5</span> steps</div><div class="tl q"><b>🤖 qa</b><span>1</span> step</div><div class="tl e"><b>🤖 engineer</b><span>2</span> steps</div><div class="tl c"><b>⚙ GitHub CI</b><span>1</span> step</div></div>
+<h2>Timeline</h2>
+<div class="timeline"><div class="row"><div class="t">2026-12-12 23:50:34 </div><div><span class="who h">👤 Human</span></div><div>Submitted the ticket: [ticket] Daily golden numbers</div></div><div class="row"><div class="t">2026-12-13 00:01:22 </div><div><span class="who m">🤖 engineering-manager</span></div><div>Requirements written to work/6/requirements.md (AC-1 to AC-7). Next: release-engineer creates the branch, then qa writes tests from the requirements.</div></div><div class="row"><div class="t">2026-12-13 00:01:47 </div><div><span class="who m">🤖 engineering-manager</span></div><div>Stage 1 done: branch feature/6-golden-numbers created from main (4b066d0). Next: qa writes acceptance tests from requirements.md.</div></div><div class="row"><div class="t">2026-12-13 00:03:45 </div><div><span class="who q">🤖 qa</span></div><div>Commit: test: add acceptance tests for golden numbers</div></div><div class="row"><div class="t">2026-12-13 00:04:06 </div><div><span class="who m">🤖 engineering-manager</span></div><div>Stage 2 done: qa pushed 39 acceptance tests (tests/qa/test_golden_numbers_acceptance.py, commit dc20a12). They fail until the feature exists. Next: engineer pla</div></div><div class="row"><div class="t">2026-12-13 00:05:08 </div><div><span class="who e">🤖 engineer</span></div><div>Commit: feat: add daily golden numbers to the guessing game</div></div><div class="row"><div class="t">2026-12-13 00:05:22 </div><div><span class="who e">🤖 engineer</span></div><div>Commit: docs: document golden numbers</div></div><div class="row"><div class="t">2026-12-13 00:05:54 </div><div><span class="who m">🤖 engineering-manager</span></div><div>Stage 3 done: engineer pushed the feature (f614120) and README (793cbf3). Unit suite 46 passing, qa suite 79 passing. Next: release-engineer opens the PR and en</div></div><div class="row"><div class="t">2026-12-13 00:06:23 </div><div><span class="who m">🤖 engineering-manager</span></div><div>Stage 4 done: PR #7 opened (Closes #6) with auto-merge enabled, squash. Waiting for gitleaks and verify. Nothing merges by hand.</div></div><div class="row"><div class="t">2026-12-13 00:06:45 </div><div><span class="who c">⚙ GitHub CI</span></div><div>Required checks green. PR squash-merged by auto-merge.</div></div></div>
+<h2>CI checks</h2>
+<table><tr><th>Check</th><th>State</th></tr><tr><td>verify</td><td>SUCCESS</td></tr><tr><td>gitleaks</td><td>SUCCESS</td></tr></table>
+<div class="note"><strong>Attribution:</strong> every agent pushes as the repo owner, so git authors cannot show which agent acted. Actors come from the <code>[agent: &lt;name&gt;]</code> tags. </div>
+<footer>Generated by scripts/make_summary.py from GitHub issue, PR, checks and commit data. All values are HTML-escaped.</footer>
+</main></body></html>

@@ -1,0 +1,7 @@
+{
+  "number": 6,
+  "title": "[ticket] Daily golden numbers",
+  "description": "Each day, 50 of the numbers 1-100 are \"golden\". If a valid guess is one of them, the game prints an extra message after the normal feedback, to celebrate the lucky guess.",
+  "pr_number": 7,
+  "merged": true
+}
