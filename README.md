@@ -65,6 +65,11 @@ After a change merges, `scripts/make_summary.py` writes a visual timeline of who
 
 Run it yourself for any issue: `python scripts/make_summary.py <issue#>`.
 
+View them in a browser (GitHub Pages, from `docs/` on `main`):
+- Framework explainer: https://myai-newbee.github.io/raten-enggchallenge/framework.html
+- Landing page (opens the explainer): https://myai-newbee.github.io/raten-enggchallenge/
+- Issue #6 timeline: https://myai-newbee.github.io/raten-enggchallenge/summary/6.html
+
 ## Approval policy
 
 The pipeline is the only approver. A PR merges when its required checks pass. No agent merges, and the QA report is advisory. Changes to `.github/`, `.claude/`, `scripts/` and `CLAUDE.md` need approval from the code owner.
